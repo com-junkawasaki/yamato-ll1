@@ -92,8 +92,8 @@ ADJ       : [ぁ-ん一-龥]+ ;
 ### Installation
 Clone the repository:
 ```bash
-git clone https://github.com/jun784/researches.git
-cd researches
+git clone https://github.com/jun784/researches-yamato-ll1.git
+cd researches-yamato-ll1
 ```
 
 ### Usage
