@@ -43,6 +43,9 @@ func (l *Lexer) NextToken() Token {
 	switch l.ch {
 	case '。':
 		tok = newToken(PERIOD, l.ch)
+	case '#':
+		l.skipComment()
+		return l.NextToken() // コメントをスキップした後の次のトークンを返す
 	case 0:
 		tok.Literal = ""
 		tok.Type = EOF
@@ -57,6 +60,12 @@ func (l *Lexer) NextToken() Token {
 
 	l.readChar()
 	return tok
+}
+
+func (l *Lexer) skipComment() {
+	for l.ch != '\n' && l.ch != 0 {
+		l.readChar()
+	}
 }
 
 func (l *Lexer) skipWhitespace() {
