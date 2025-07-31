@@ -46,6 +46,12 @@ func (p *Parser) ParseSentence() *ast.Sentence {
 		if stmt != nil {
 			sentence.Clauses = append(sentence.Clauses, stmt)
 		}
+		// We might be at a PERIOD, or EOF.
+		// parseClause should handle advancing past the clause content.
+		// The loop's p.nextToken() will handle moving to the start of the next clause.
+		if p.curTokenIs(lexer.EOF) {
+			break
+		}
 		p.nextToken()
 	}
 
@@ -60,6 +66,11 @@ func (p *Parser) parseClause() *ast.Clause {
 	clause := &ast.Clause{Token: p.curToken}
 	clause.NP = p.parseNP()
 	if clause.NP == nil {
+		// If NP parsing fails, maybe it's a comment or empty line.
+		// Skip until the next period or EOF.
+		for !p.curTokenIs(lexer.PERIOD) && !p.curTokenIs(lexer.EOF) {
+			p.nextToken()
+		}
 		return nil
 	}
 
@@ -72,8 +83,11 @@ func (p *Parser) parseClause() *ast.Clause {
 		return nil
 	}
 
-	// Let the caller (ParseSentence) advance the token.
-	// No nextToken() call at the end of this function.
+	// End of clause, consume the period if it's there
+	if p.peekTokenIs(lexer.PERIOD) {
+		p.nextToken()
+	}
+
 	return clause
 }
 

@@ -1,20 +1,39 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"io"
 	"os"
+	"io/ioutil"
 
 	"github.com/junkawasaki/yamato-ll1/internal/lexer"
 	"github.com/junkawasaki/yamato-ll1/internal/parser"
 )
 
 func main() {
-	fmt.Println("Yamato LL(1) Parser - REPL")
-	start(os.Stdin, os.Stdout)
+	// REPLの代わりにファイルを読み込んで実行
+	filePath := "sample/readme.acj"
+	content, err := ioutil.ReadFile(filePath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error reading file %s: %s\n", filePath, err)
+		os.Exit(1)
+	}
+
+	l := lexer.New(string(content))
+	p := parser.New(l)
+
+	sentence := p.ParseSentence()
+	if len(p.Errors()) != 0 {
+		printParserErrors(os.Stdout, p.Errors())
+		return
+	}
+
+	fmt.Println("Parse successful!")
+	fmt.Println(sentence.String())
 }
 
+// 元のstart関数は一旦使わないのでコメントアウト、もしくは削除
+/*
 func start(in io.Reader, out io.Writer) {
 	scanner := bufio.NewScanner(in)
 
@@ -38,6 +57,7 @@ func start(in io.Reader, out io.Writer) {
 		io.WriteString(out, sentence.String()+"\n")
 	}
 }
+*/
 
 func printParserErrors(out io.Writer, errors []string) {
 	io.WriteString(out, " parser errors:\n")

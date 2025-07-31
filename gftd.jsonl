@@ -1,0 +1,90 @@
+{
+  "graph": {
+    "mode": "NORMAL",
+    "vertices": [
+      {
+        "id": "1",
+        "label": "user_request",
+        "properties": {
+          "query": "@/yamato-ll1 この文書をACJでパースして、正しいACJ文法にしてください."
+        }
+      },
+      {
+        "id": "2",
+        "label": "file",
+        "properties": {
+          "path": "sample/readme.md",
+          "description": "Input document, a research consent form."
+        }
+      },
+      {
+        "id": "3",
+        "label": "tool",
+        "properties": {
+          "name": "yamato-ll1",
+          "path": "cmd/yamato-ll1/main.go",
+          "description": "A custom programming language interpreter."
+        }
+      },
+      {
+        "id": "4",
+        "label": "task",
+        "properties": {
+          "name": "Understand ACJ Grammar",
+          "description": "Determine what 'ACJ' grammar is. Hypothesis: it is the grammar of yamato-ll1."
+        }
+      },
+      {
+        "id": "5",
+        "label": "task",
+        "properties": {
+            "name": "Analyze yamato-ll1 source",
+            "description": "Read lexer and parser to understand the language syntax."
+        }
+      },
+      {
+        "id": "6",
+        "label": "task",
+        "properties": {
+          "name": "Parse document",
+          "description": "Attempt to parse the document using the language."
+        }
+      },
+      {
+        "id": "7",
+        "label": "task",
+        "properties": {
+          "name": "Convert document to ACJ",
+          "description": "If direct parsing fails, convert the document's content into the language's syntax."
+        }
+      },
+      {
+        "id": "8",
+        "label": "task",
+        "properties": {
+          "name": "Final Output",
+          "description": "Provide the document content in correct ACJ grammar."
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "outV": "1", "inV": "2", "label": "mentions_file" },
+      { "id": "e2", "outV": "1", "inV": "3", "label": "mentions_tool" },
+      { "id": "e3", "outV": "1", "inV": "4", "label": "implies_task" },
+      { "id": "e4", "outV": "4", "inV": "5", "label": "next_step" },
+      { "id": "e5", "outV": "5", "inV": "6", "label": "next_step" },
+      { "id": "e6", "outV": "6", "inV": "7", "label": "contingent_step" },
+      { "id": "e7", "outV": "7", "inV": "8", "label": "produces_output" }
+    ]
+  },
+  "metadata": {
+    "createdBy": "gemini-pro",
+    "createdAt": "2024-07-30"
+  },
+  "traversals": [
+    {
+      "name": "initial_plan",
+      "script": "g.V().has('label', 'user_request').out('implies_task')"
+    }
+  ]
+} 
