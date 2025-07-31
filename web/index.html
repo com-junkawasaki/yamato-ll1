@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamato-LL1 文法チェッカー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Yamato-LL1 文法チェッカー</h1>
+    <p>Yamato-LL1の文法に沿ったテキストを入力してください。</p>
+    
+    <textarea id="inputCode" rows="10" cols="80"></textarea>
+    <button id="checkButton">文法をチェック</button>
+    
+    <h2>結果</h2>
+    <pre id="result"></pre>
+
+    <script src="wasm_exec.js"></script>
+    <script>
+        if (!WebAssembly.instantiateStreaming) { 
+            WebAssembly.instantiateStreaming = async (resp, importObject) => {
+                const source = await (await resp).arrayBuffer();
+                return await WebAssembly.instantiate(source, importObject);
+            };
+        }
+
+        const go = new Go();
+        WebAssembly.instantiateStreaming(fetch("main.wasm"), go.importObject).then((result) => {
+            go.run(result.instance);
+        });
+
+        document.getElementById("checkButton").addEventListener("click", () => {
+            const input = document.getElementById("inputCode").value;
+            const output = checkGrammar(input); // 'checkGrammar' is defined in Go
+            document.getElementById("result").textContent = output;
+        });
+    </script>
+</body>
+</html> 
