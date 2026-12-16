@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-yamato-ll1-v1",
+  "ontologyApiName": "comJunkawasakiYamatoLl1",
+  "ontologySha256": "70107bed921c9f0dd43dc7c37750179dac8049858af69b6bbde6490c41ee34e5",
+  "ontologyMetadataSha256": "36d650f3996c09683c54d5f3f4cfa970fd866a4a137aad8c92d9e2bee1c12c8b",
+  "sdkTreeSha256": "e1dc42de1dbefb56c4aa8d7570f4432c5638a14ed5fd55721af9bd915a106454",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c6d83ca88065d02505b3f294911541aa103ff6462f0666d237e85bb27018042f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7da7dc5cc710b1837578d6dd5dc046777876e5babb0b8c7d14117b382a4383a9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "54f1ceefc0d76328671d6c793361382649eb48c0611a2752b4d65a0de66ffa78"
+    },
+    {
+      "path": "sdk/ontology/actions/annotateParseTree.ts",
+      "sha256": "85f20775f54db9df4bddff011ca49c8f3b8795f6ee659efd306c5f32aa73efb6"
+    },
+    {
+      "path": "sdk/ontology/actions/deployWasmArtifact.ts",
+      "sha256": "bb3ad1945763f4da7c1c4dafd82b0dc7abd4bbef18ad0744cca338c3c5bc55c7"
+    },
+    {
+      "path": "sdk/ontology/actions/promotePaperSection.ts",
+      "sha256": "505773f5b2bc254dc89c21cae73eeaa59e61490a9b6134bef2197f32792a2cef"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGrammarRule.ts",
+      "sha256": "b4b17fbb72bb27a96e0d1081d645f8326b0094527bd80780407dc5cf7b34aba2"
+    },
+    {
+      "path": "sdk/ontology/actions/validateAcjSentence.ts",
+      "sha256": "b747f5b0a882b3107b0ac131a611565d0ab8c7d0582f59e619b5fff80dbae692"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8d752231902868783670ac33940f927f25782068a3ff2f8bb5ddbb139f032a50"
+    },
+    {
+      "path": "sdk/ontology/objects/AcjGrammarRule.ts",
+      "sha256": "3b20325fb1aea331714fe958a30af2cb56b9b6e133fc1726584b4e2cbacd3d24"
+    },
+    {
+      "path": "sdk/ontology/objects/AcjPaperSection.ts",
+      "sha256": "1242403e16762205b2dc792eac968166eb8b870320026b31c6c34f71f0912cd9"
+    },
+    {
+      "path": "sdk/ontology/objects/AcjSentence.ts",
+      "sha256": "87222cd85ab49ba350c7e644fe32f0c00a087e5848fd11a3efbdf7f932c5a449"
+    },
+    {
+      "path": "sdk/ontology/objects/LexerToken.ts",
+      "sha256": "4505a517605ea065fa5598c27aaa1de3f498766189e61439fa82c5147686a263"
+    },
+    {
+      "path": "sdk/ontology/objects/ParseTreeNode.ts",
+      "sha256": "9d3d21244398a767b5842d6e8f3c158158ef58fab3e4fcbaa41f9664be372b31"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "34916bacad65012a902debd911310a23868c6d404d65be4a0fc0112c71ce139a"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "a730504495963caa8f815929a78c75af900f3906d640709d579ae11e0905406c"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmBuildArtifact.ts",
+      "sha256": "150291eb5ab61f5827afe082685a6f033eab8b8ad0c2f337b7e2f7a42aa61b64"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

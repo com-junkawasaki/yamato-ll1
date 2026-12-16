@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/yamato-ll1
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.yamatoll1acjontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/yamato-ll1")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2187)
+    (:md/sha256 "3d6bb41db8fda8f65bdcbf4946f593f4c0b9e7fb061ddb5519a024b365eb1694"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "sample/readme.md")
+    (:md/role :readme)
+    (:md/bytes 14678)
+    (:md/sha256 "1b1592326ae6afc62cfb73003ae91f6cbe88aff3bea8b24e20d71f2d4a4cad81"))
+
+)
