@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/yamato-ll1
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.yamatoll1acjontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/yamato-ll1")
+  (:iri-base "https://itonami.cloud/ns/yamato-ll1-acj-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :yamato-ll1-acj-ontology/AcjGrammarRule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamato-ll1-acj-ontology/entityId)
+    (:required [:yamato-ll1-acj-ontology/entityId :yamato-ll1-acj-ontology/ruleName :yamato-ll1-acj-ontology/ruleBody :yamato-ll1-acj-ontology/isRecursive :yamato-ll1-acj-ontology/isEpsilon])
+    (:invariant "Every rule must have a unique ruleName and must be expressible in LL(1) form (no left recursion, single lookahead).")
+    (:meaning "Grammar production in the LL(1) formalism"))
+
+  (class :yamato-ll1-acj-ontology/LexerToken
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamato-ll1-acj-ontology/entityId)
+    (:required [:yamato-ll1-acj-ontology/entityId :yamato-ll1-acj-ontology/tokenType :yamato-ll1-acj-ontology/tokenText :yamato-ll1-acj-ontology/startOffset :yamato-ll1-acj-ontology/endOffset :yamato-ll1-acj-ontology/lineNumber])
+    (:invariant "startOffset must be less than endOffset, and tokenText length must equal endOffset minus startOffset.")
+    (:meaning "Morpheme-level lexical unit"))
+
+  (class :yamato-ll1-acj-ontology/ParseTreeNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamato-ll1-acj-ontology/entityId)
+    (:required [:yamato-ll1-acj-ontology/entityId :yamato-ll1-acj-ontology/nodeLabel :yamato-ll1-acj-ontology/depth :yamato-ll1-acj-ontology/isLeaf :yamato-ll1-acj-ontology/sourceText])
+    (:invariant "A leaf node must have no children; a non-leaf node must have at least one child.")
+    (:meaning "Syntactic structure node"))
+
+  (class :yamato-ll1-acj-ontology/AcjSentence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamato-ll1-acj-ontology/entityId)
+    (:required [:yamato-ll1-acj-ontology/entityId :yamato-ll1-acj-ontology/surfaceText :yamato-ll1-acj-ontology/romajiText :yamato-ll1-acj-ontology/isValid :yamato-ll1-acj-ontology/parseDurationMs])
+    (:invariant "If isValid is true, the sentence must have been parsed without errors by the yamato-ll1 parser.")
+    (:meaning "Valid controlled-language utterance"))
+
+  (class :yamato-ll1-acj-ontology/WasmBuildArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamato-ll1-acj-ontology/entityId)
+    (:required [:yamato-ll1-acj-ontology/entityId :yamato-ll1-acj-ontology/artifactName :yamato-ll1-acj-ontology/buildVersion :yamato-ll1-acj-ontology/sizeBytes :yamato-ll1-acj-ontology/isDeployed :yamato-ll1-acj-ontology/builtAt])
+    (:invariant "isDeployed can only transition from false to true; once deployed, the artifact must not be modified.")
+    (:meaning "Browser-deployable parser binary"))
+
+  (class :yamato-ll1-acj-ontology/AcjPaperSection
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamato-ll1-acj-ontology/entityId)
+    (:required [:yamato-ll1-acj-ontology/entityId :yamato-ll1-acj-ontology/sectionTitle :yamato-ll1-acj-ontology/sectionOrder :yamato-ll1-acj-ontology/isDraft :yamato-ll1-acj-ontology/wordCount :yamato-ll1-acj-ontology/lastModifiedAt])
+    (:invariant "sectionOrder values must be unique and strictly increasing across all sections.")
+    (:meaning "Documentation unit of the research paper"))
+
+  (relation :yamato-ll1-acj-ontology/grammarRuleProducesToken
+    (:from :yamato-ll1-acj-ontology/AcjGrammarRule)
+    (:to :yamato-ll1-acj-ontology/LexerToken)
+    (:foreign-key :yamato-ll1-acj-ontology/entityId))
+
+  (relation :yamato-ll1-acj-ontology/tokenFeedsParseTree
+    (:from :yamato-ll1-acj-ontology/LexerToken)
+    (:to :yamato-ll1-acj-ontology/ParseTreeNode)
+    (:foreign-key :yamato-ll1-acj-ontology/entityId))
+
+  (relation :yamato-ll1-acj-ontology/parseTreeYieldsSentence
+    (:from :yamato-ll1-acj-ontology/ParseTreeNode)
+    (:to :yamato-ll1-acj-ontology/AcjSentence)
+    (:foreign-key :yamato-ll1-acj-ontology/entityId))
+
+  (relation :yamato-ll1-acj-ontology/wasmBuildServesParser
+    (:from :yamato-ll1-acj-ontology/WasmBuildArtifact)
+    (:to :yamato-ll1-acj-ontology/AcjSentence)
+    (:foreign-key :yamato-ll1-acj-ontology/entityId))
+
+  (relation :yamato-ll1-acj-ontology/paperSectionDocumentsGrammar
+    (:from :yamato-ll1-acj-ontology/AcjPaperSection)
+    (:to :yamato-ll1-acj-ontology/AcjGrammarRule)
+    (:foreign-key :yamato-ll1-acj-ontology/entityId))
+
+  (cross-relation :yamato-ll1-acj-ontology/yamatoLl1AcjOntologyToRepositoryAnchor
+    (:from :yamato-ll1-acj-ontology/AcjGrammarRule)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yamato-ll1-acj-ontology/repositoryAnchorId))
+
+  (cross-relation :yamato-ll1-acj-ontology/yamatoLl1AcjOntologyToCanonicalParent
+    (:from :yamato-ll1-acj-ontology/AcjGrammarRule)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yamato-ll1-acj-ontology/canonicalTargetId))
+
+  (action :yamato-ll1-acj-ontology/register-grammar-rule
+    (:target :yamato-ll1-acj-ontology/AcjGrammarRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new ACJ grammar rule (production) into the ontology for tracking grammar evolution."))
+
+  (action :yamato-ll1-acj-ontology/validate-acj-sentence
+    (:target :yamato-ll1-acj-ontology/AcjSentence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the yamato-ll1 parser against a candidate sentence and record whether it conforms to the ACJ grammar."))
+
+  (action :yamato-ll1-acj-ontology/deploy-wasm-artifact
+    (:target :yamato-ll1-acj-ontology/WasmBuildArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a compiled WebAssembly build as deployed to the web server for browser-based parsing."))
+
+  (action :yamato-ll1-acj-ontology/promote-paper-section
+    (:target :yamato-ll1-acj-ontology/AcjPaperSection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a draft section of the arXiv paper as finalized and ready for submission."))
+
+  (action :yamato-ll1-acj-ontology/annotate-parse-tree
+    (:target :yamato-ll1-acj-ontology/ParseTreeNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attach linguistic annotations or corrections to a specific node in the parse tree."))
+
+)
